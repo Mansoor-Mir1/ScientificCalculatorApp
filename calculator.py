@@ -1,5 +1,5 @@
 from history import History
-from ScientificCalculator.CalculatorApp.memory import Memory
+from memory import Memory
 
 class Calculator:
     def __init__(self):
