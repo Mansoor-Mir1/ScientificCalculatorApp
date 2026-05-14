@@ -1,7 +1,7 @@
 class Memory:
     def __init__(self):
         self.__value = 0
-        self.__is_set = False        # tracks if user stored something
+        self.__is_set = False
 
     def store(self, value):
         try:
@@ -9,11 +9,11 @@ class Memory:
             self.__is_set = True
             print(f"  Stored {self.__value} in memory.")
         except ValueError:
-            print("  Error: Only numbers can be stored in memory.")   # fix #13
+            print("  Error: Only numbers can be stored in memory.")
 
     def recall(self):
         if not self.__is_set:
-            print("  Memory is empty. Nothing stored yet.")           # fix #14
+            print("  Memory is empty. Nothing stored yet.")
         else:
             print(f"  Memory value: {self.__value}")
 

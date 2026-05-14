@@ -1,4 +1,6 @@
 from scientific_calculator import ScientificCalculator
+from exceptions import CalculatorError
+
 
 def show_menu(angle_mode):
     print("\n╔══════════════════════════════════════╗")
@@ -20,12 +22,24 @@ def show_menu(angle_mode):
     print(f"║  Angle mode : {angle_mode:<24}║")
     print("╚══════════════════════════════════════╝\n")
 
+
 def ask_next():
     choice = input("  Do you want to perform another operation? (yes/no): ").strip().lower()
     if choice in ("no", "n"):
         print("\n  Goodbye!")
-        return False       # ← exit signal
-    return True            # ← continue signal
+        return False
+    return True
+
+
+def print_result(value):
+    """Central place to display any successful result."""
+    print(f"  Result: {value}")
+
+
+def print_error(message):
+    """Central place to display any error message."""
+    print(f"  Error: {message}")
+
 
 def main():
     calc = ScientificCalculator()
@@ -41,7 +55,6 @@ def main():
             print("\n  Goodbye!")
             break
 
-        # --- history ---
         elif user_input == "history":
             calc.history.show()
             if not ask_next(): break
@@ -50,10 +63,12 @@ def main():
             calc.history.clear()
             if not ask_next(): break
 
-        # --- memory ---
         elif user_input == "memorystore":
-            val = input("  Value to store: ")
-            calc.memory.store(float(val))
+            try:
+                val = float(input("  Value to store: "))
+                calc.memory.store(val)
+            except ValueError:
+                print_error("Please enter a valid number.")
             if not ask_next(): break
 
         elif user_input == "memoryrecall":
@@ -64,7 +79,6 @@ def main():
             calc.memory.clear()
             if not ask_next(): break
 
-        # --- angle mode ---
         elif user_input == "deg":
             calc.angle_mode = "DEG"
             print("  Angle mode set to DEGREES")
@@ -75,90 +89,69 @@ def main():
             print("  Angle mode set to RADIANS")
             if not ask_next(): break
 
-        # --- smart command parser (e.g. sin 30, sqrt 144, pow 2 8) ---
         elif user_input.startswith(("sin ", "cos ", "tan ",
                                     "sqrt ", "log ", "ln ", "fact ")):
             parts = user_input.split()
             cmd   = parts[0]
-            if len(parts) < 2:
-                print("  Please provide a value. Example: sin 30")
-                if not ask_next(): break
-                show_menu(calc.angle_mode)
-                continue
             try:
                 val = float(parts[1])
-                if   cmd == "sin":  calc.sin(val)
-                elif cmd == "cos":  calc.cos(val)
-                elif cmd == "tan":  calc.tan(val)
-                elif cmd == "sqrt": calc.sqrt(val)
-                elif cmd == "log":  calc.log(val)
-                elif cmd == "ln":   calc.ln(val)
-                elif cmd == "fact": calc.factorial(val)
-            except ValueError:
-                print("  Invalid value. Please enter a number.")
+                if   cmd == "sin":  print_result(calc.sin(val))
+                elif cmd == "cos":  print_result(calc.cos(val))
+                elif cmd == "tan":  print_result(calc.tan(val))
+                elif cmd == "sqrt": print_result(calc.sqrt(val))
+                elif cmd == "log":  print_result(calc.log(val))
+                elif cmd == "ln":   print_result(calc.ln(val))
+                elif cmd == "fact": print_result(calc.factorial(val))
+            except (ValueError, IndexError):
+                print_error(f"Usage: {cmd} <number>   e.g. {cmd} 30")
+            except CalculatorError as e:
+                print_error(e)
             if not ask_next(): break
 
         elif user_input.startswith("pow "):
             parts = user_input.split()
-            if len(parts) < 3:
-                print("  Usage: pow 2 8")
-                if not ask_next(): break
-                show_menu(calc.angle_mode)
-                continue
             try:
-                calc.power(float(parts[1]), float(parts[2]))
+                print_result(calc.power(float(parts[1]), float(parts[2])))
+            except (ValueError, IndexError):
+                print_error("Usage: pow <base> <exponent>   e.g. pow 2 8")
+            except CalculatorError as e:
+                print_error(e)
+            if not ask_next(): break
+
+        elif user_input in ("sin", "cos", "tan", "sqrt", "log", "ln", "fact"):
+            try:
+                prompt = "  Enter angle: " if user_input in ("sin", "cos", "tan") \
+                         else "  Enter number: "
+                val = float(input(prompt))
+                fn  = getattr(calc, user_input if user_input != "fact"
+                              else "factorial")
+                print_result(fn(val))
             except ValueError:
-                print("  Invalid values. Example: pow 2 8")
-            if not ask_next(): break
-
-        # --- single word commands ---
-        elif user_input == "sin":
-            x = float(input("  Enter angle: "))
-            calc.sin(x)
-            if not ask_next(): break
-
-        elif user_input == "cos":
-            x = float(input("  Enter angle: "))
-            calc.cos(x)
-            if not ask_next(): break
-
-        elif user_input == "tan":
-            x = float(input("  Enter angle: "))
-            calc.tan(x)
-            if not ask_next(): break
-
-        elif user_input == "sqrt":
-            x = float(input("  Enter number: "))
-            calc.sqrt(x)
+                print_error("Please enter a valid number.")
+            except CalculatorError as e:
+                print_error(e)
             if not ask_next(): break
 
         elif user_input == "pow":
-            base = float(input("  Enter base: "))
-            exp  = float(input("  Enter exponent: "))
-            calc.power(base, exp)
+            try:
+                base = float(input("  Enter base: "))
+                exp  = float(input("  Enter exponent: "))
+                print_result(calc.power(base, exp))
+            except ValueError:
+                print_error("Please enter valid numbers.")
+            except CalculatorError as e:
+                print_error(e)
             if not ask_next(): break
 
-        elif user_input == "log":
-            x = float(input("  Enter number: "))
-            calc.log(x)
-            if not ask_next(): break
-
-        elif user_input == "ln":
-            x = float(input("  Enter number: "))
-            calc.ln(x)
-            if not ask_next(): break
-
-        elif user_input == "fact":
-            n = float(input("  Enter number: "))
-            calc.factorial(n)
-            if not ask_next(): break
-
-        # --- default: math expression ---
         else:
-            calc.calculate(user_input)
+            try:
+                print_result(calc.calculate(user_input))
+            except CalculatorError as e:
+                print_error(e)
             if not ask_next(): break
 
         show_menu(calc.angle_mode)
+
 
 if __name__ == "__main__":
     main()
