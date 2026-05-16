@@ -1,9 +1,9 @@
 # Scientific Calculator App 🧮
 
-A Python console application that performs both 
-basic and scientific calculations. Built using 
-Object-Oriented Programming (OOP) concepts with 
-separate modules for clean and professional 
+A Python console application that performs both
+basic and scientific calculations. Built using
+Object-Oriented Programming (OOP) concepts with
+separate modules for clean and professional
 code structure.
 
 ---
@@ -11,7 +11,7 @@ code structure.
 ## Features
 
 - ✅ Basic operations — +, -, *, /, //, %, **
-- ✅ Scientific operations — sin, cos, tan, 
+- ✅ Scientific operations — sin, cos, tan,
   sqrt, log, ln, factorial, power, abs
 - ✅ Angle mode — DEG and RAD support
 - ✅ Memory system — store, recall, clear
@@ -26,7 +26,7 @@ code structure.
 ## Project Structure
 
 | File | Description |
-|------|-------------|
+| --- | ------------- |
 | main.py | Entry point of application |
 | calculator.py | Basic calculator operations |
 | scientific_calculator.py | Scientific operations |
@@ -39,7 +39,7 @@ code structure.
 ## How to Use
 
 | Command | Example |
-|---------|---------|
+| --------- | --------- |
 | Basic Math | 2+2  10*5  3**2 |
 | Sin/Cos/Tan | sin 30  cos 45  tan 60 |
 | Square Root | sqrt 144 |
@@ -60,7 +60,7 @@ code structure.
 ## How to Run
 
 1. Clone the repository:
-git clone https://github.com/Mansoor-Mir1/ScientificCalculatorApp.git
+git clone [https://github.com/Mansoor-Mir1/ScientificCalculatorApp.git]
 cd ScientificCalculatorApp
 
 2. Run the program:
@@ -70,15 +70,15 @@ python main.py
 
 ## Project Highlights
 
-- 🔒 **Safe evaluation** — uses AST parsing 
+- 🔒 **Safe evaluation** — uses AST parsing
   instead of dangerous eval()
-- 🧱 **OOP Design** — inheritance and 
+- 🧱 **OOP Design** — inheritance and
   encapsulation used throughout
-- ⚠️ **Edge cases handled** — tan undefined, 
+- ⚠️ **Edge cases handled** — tan undefined,
   0**0, negative sqrt, large exponents
-- 📁 **History saved** — calculations saved 
+- 📁 **History saved** — calculations saved
   to history.txt file
-- 🧠 **Memory system** — store and reuse 
+- 🧠 **Memory system** — store and reuse
   values across calculations
 
 ---
@@ -86,7 +86,7 @@ python main.py
 ## Technologies Used
 
 - Python 3
-- Built-in libraries only — math, re, ast, 
+- Built-in libraries only — math, re, ast,
   operator, os
 - No external dependencies required
 
